@@ -1,3 +1,5 @@
+LIVE LINK - https://code-mentor-indol.vercel.app/
+
 # CodeMentor — MERN Coding-Instructor Chatbot (Gemini API)
 
 A full MERN chatbot that teaches DSA (C++), MERN stack, and core CS subjects,
