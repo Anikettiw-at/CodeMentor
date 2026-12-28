@@ -54,6 +54,9 @@ export default function App() {
       setMessages((prev) => [...prev, { role: "model", content: data.reply }]);
     } catch (err) {
       setError(err.message);
+      // Put the unanswered question back in the input so the user can retry it
+      setMessages((prev) => prev.slice(0, -1));
+      setInput(text);
     } finally {
       setLoading(false);
     }

@@ -9,15 +9,16 @@ const HISTORY_LIMIT = 20;
 
 // POST /api/chat  { sessionId, message }
 router.post("/", async (req, res) => {
+  let savedMessage;
   try {
     const { sessionId, message } = req.body;
 
-    if (!sessionId || !message || !message.trim()) {
+    if (typeof sessionId !== "string" || !sessionId || typeof message !== "string" || !message.trim()) {
       return res.status(400).json({ error: "sessionId and message are required" });
     }
 
     // Save the user's message
-    await Message.create({ sessionId, role: "user", content: message.trim() });
+    savedMessage = await Message.create({ sessionId, role: "user", content: message.trim() });
 
    
     const recent = await Message.find({ sessionId })
@@ -33,6 +34,12 @@ router.post("/", async (req, res) => {
     res.json({ reply });
   } catch (err) {
     console.error("POST /api/chat error:", err.message);
+    // Remove the unanswered question, so a retry doesn't store and send it twice
+    if (savedMessage) {
+      await Message.deleteOne({ _id: savedMessage._id }).catch((e) =>
+        console.error("Could not remove unanswered message:", e.message)
+      );
+    }
     res.status(500).json({ error: "Something went wrong talking to the AI. Please try again." });
   }
 });
