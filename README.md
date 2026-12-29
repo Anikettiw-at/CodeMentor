@@ -87,6 +87,9 @@ browser (via a sessionId in localStorage + MongoDB).
 ## How it works
 - Frontend generates a random `sessionId` (stored in localStorage) so each
   visitor gets their own conversation.
+- Past chats are listed in the sidebar and can be reopened or deleted. The list
+  is kept in this browser; `DELETE /api/chat/:sessionId` removes the messages.
+- Code in answers has a Copy button.
 - Every message is saved to MongoDB (`Message` collection) and the last 20
   messages for that session are sent to Gemini as context, so it remembers
   the conversation.

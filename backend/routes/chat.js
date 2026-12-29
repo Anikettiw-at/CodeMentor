@@ -57,4 +57,15 @@ router.get("/:sessionId", async (req, res) => {
   }
 });
 
+// Deletes every message of one chat
+router.delete("/:sessionId", async (req, res) => {
+  try {
+    const { deletedCount } = await Message.deleteMany({ sessionId: req.params.sessionId });
+    res.json({ deleted: deletedCount });
+  } catch (err) {
+    console.error("DELETE /api/chat/:sessionId error:", err.message);
+    res.status(500).json({ error: "Could not delete the chat" });
+  }
+});
+
 export default router;
